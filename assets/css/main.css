@@ -314,7 +314,7 @@ section { position: relative; }
 .area-card h3 { font-family: var(--font-display); font-size: clamp(38px, 6vw, 64px); text-transform: uppercase; line-height: 0.95; }
 .area-card p { color: var(--ink-dim); margin-top: 10px; max-width: 40ch; }
 .town-list { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px; }
-.town-list span { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; color: var(--ink-dim); }
+.town-list span, .town-list a { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; color: var(--ink-dim); text-decoration: none; }
 
 /* ---------- faq ---------- */
 .faq-list { border-top: 1px solid var(--line); margin-top: 36px; }
@@ -464,6 +464,9 @@ details.faq-item[open] .faq-a { grid-template-rows: 1fr; }
 .price-card p { margin-top: 8px; color: var(--ink-dim); font-size: 15px; }
 /* ---------- fine print ---------- */
 .fine { font-size: 11px; color: var(--ink-dim); opacity: 0.7; margin-top: 8px; }
+.built-by { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); text-align: center; margin-top: 24px; }
+.built-by a { color: var(--ink-dim); text-decoration: none; }
+.built-by a:hover { color: var(--volt); }
 
 /* ---- SHARE + SOCIAL + BADGES (2026-10) ---- */
 .share-bar { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }

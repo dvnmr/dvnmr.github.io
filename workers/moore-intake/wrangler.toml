@@ -1,0 +1,23 @@
+# Moore Electric intake Worker — Cloudflare Workers (free tier).
+# Deploys to: https://moore-electric-intake.dvnmr7.workers.dev
+# Form posts from https://228mooreelectric.com/intake (EN/ES/VI).
+
+name = "moore-electric-intake"
+main = "src/index.js"
+compatibility_date = "2026-11-29"
+
+# Ledger: every submission is saved here so nothing is lost.
+# Create it once:  npx wrangler d1 create moore-intake-ledger
+# Then paste the returned database_id below and apply the schema:
+#   npx wrangler d1 migrations apply moore-intake-ledger --local=false
+# (migrations live in ./migrations/ — schema.sql is the human-readable copy.)
+# If the binding is absent, the Worker still emails — the ledger is best-effort.
+[[d1_databases]]
+binding = "LEDGER"
+database_name = "moore-intake-ledger"
+database_id = "f07725fb-0c5f-48cd-ab04-b8c8b5828bca"
+
+# Optional: emergency Slack ping. Set with:
+#   npx wrangler secret put SLACK_WEBHOOK_URL
+# (Incoming webhook for #thinktank-work or Dev's phone channel.)
+# If unset, emergency submissions rely on the [EMERGENCY] email subject.

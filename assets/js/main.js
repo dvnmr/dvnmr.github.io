@@ -93,7 +93,7 @@
       '<svg class="po-bolt" viewBox="0 0 72 110" aria-hidden="true"><path d="M40 4 L14 62 L32 62 L28 106 L58 44 L38 44 Z"/></svg>' +
       '<button class="po-flip" type="button" aria-label="' + T.aria + '"><span class="breaker" aria-hidden="true"><span class="slot"><span class="lever">' + T.off + '</span></span></span></button>' +
       '<div class="po-label" aria-hidden="true">' + T.label + '</div>' +
-      '<a class="po-builtby" href="https://228neuraledge.dev" target="_blank" rel="noopener">Built by 228 Neural Edge</a>' +
+      '<a class="po-builtby" href="https://228neuraledge.dev" target="_blank" rel="noopener">Built by 228neuraledge.dev</a>' +
       '<button class="po-skip" type="button">' + T.skip + '</button>';
     document.body.appendChild(po);
     // non-blocking: overlay is click-through except its own controls;

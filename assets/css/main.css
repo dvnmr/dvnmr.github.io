@@ -135,7 +135,7 @@ section { position: relative; }
   .brand .bolt { font-size: 22px; }
   .nav-call { padding: 10px 16px; }
   .nav-inner .lang-switch { margin-left: auto; }
-  .share-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .share-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px; }
   .share-label { grid-column: 1 / -1; margin-right: 0; }
   .share-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .share-row .share-btn { width: 100%; }
@@ -475,9 +475,15 @@ details.faq-item[open] .faq-a { grid-template-rows: 1fr; }
 .built-by a:hover { color: var(--volt); }
 
 /* ---- SHARE + SOCIAL + BADGES (2026-10) ---- */
-.share-bar { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+/* ---- SHARE BAR (footer, rebuilt 2026-11-29) ----
+   One contained card: label on its own row, four equal buttons.
+   4 across on desktop, even 2x2 on phones (<=720px). Every button is
+   the same width and height; the longest label ("Messenger") fits the
+   narrowest column (320px viewport) with room to spare. */
+.share-bar { margin-top: 56px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .share-bar + .foot-base { margin-top: 24px; padding-top: 24px; }
-.share-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); margin-right: 4px; }
+.share-label { grid-column: 1 / -1; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim); margin: 0 0 4px; }
+.share-bar .share-btn { width: 100%; min-width: 0; min-height: 48px; padding: 0 12px; overflow: hidden; text-overflow: ellipsis; }
 .share-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--volt); border-radius: 999px; background: transparent; color: var(--volt); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; cursor: pointer; text-decoration: none; transition: background .25s, color .25s; }
 .share-btn:focus-visible { background: var(--volt); color: #060607; }
 @media (hover: hover) { .share-btn:hover { background: var(--volt); color: #060607; } }

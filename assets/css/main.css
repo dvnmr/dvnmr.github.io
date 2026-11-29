@@ -135,6 +135,10 @@ section { position: relative; }
   .brand .bolt { font-size: 22px; }
   .nav-call { padding: 10px 16px; }
   .nav-inner .lang-switch { margin-left: auto; }
+  .share-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .share-label { grid-column: 1 / -1; margin-right: 0; }
+  .share-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .share-row .share-btn { width: 100%; }
 }
 
 /* ---------- hero ---------- */
@@ -474,7 +478,7 @@ details.faq-item[open] .faq-a { grid-template-rows: 1fr; }
 .share-bar { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .share-bar + .foot-base { margin-top: 24px; padding-top: 24px; }
 .share-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); margin-right: 4px; }
-.share-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--volt); border-radius: 999px; background: transparent; color: var(--volt); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; text-decoration: none; transition: background .25s, color .25s; }
+.share-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--volt); border-radius: 999px; background: transparent; color: var(--volt); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; cursor: pointer; text-decoration: none; transition: background .25s, color .25s; }
 .share-btn:focus-visible { background: var(--volt); color: #060607; }
 @media (hover: hover) { .share-btn:hover { background: var(--volt); color: #060607; } }
 .share-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }

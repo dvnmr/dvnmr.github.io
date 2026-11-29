@@ -317,8 +317,6 @@ section { position: relative; }
 .area-card div { padding: 28px; }
 .area-card h3 { font-family: var(--font-display); font-size: clamp(38px, 6vw, 64px); text-transform: uppercase; line-height: 0.95; }
 .area-card p { color: var(--ink-dim); margin-top: 10px; max-width: 40ch; }
-.town-list { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px; }
-.town-list span, .town-list a { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; color: var(--ink-dim); text-decoration: none; }
 
 /* ---------- faq ---------- */
 .faq-list { border-top: 1px solid var(--line); margin-top: 36px; }

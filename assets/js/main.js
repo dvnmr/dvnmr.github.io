@@ -70,7 +70,7 @@
   }
 
   /* ---------------- power-on sequence ---------------- */
-  var powerDone = false; var PO_STRINGS = { vi: { label: "Bật cầu dao", skip: "Bỏ qua &rarr;", aria: "Bật cầu dao để khởi động trang", off: "TẮT", on: "BẬT" }, es: { label: "Activa el interruptor", skip: "Omitir &rarr;", aria: "Activa el interruptor para encender el sitio", off: "APAGADO", on: "ENCENDIDO" } }; var PO_DEFAULT = { label: "Flip the breaker", skip: "Skip &rarr;", aria: "Flip the breaker to power on the site", off: "OFF", on: "ON" }; function poStrings() { var l = (document.documentElement.lang || "en").toLowerCase().slice(0, 2); return PO_STRINGS[l] || PO_DEFAULT; }
+  var powerDone = false; var PO_STRINGS = { vi: { label: "Bật cầu dao", aria: "Bật cầu dao để khởi động trang", off: "TẮT", on: "BẬT" }, es: { label: "Activa el interruptor", aria: "Activa el interruptor para encender el sitio", off: "APAGADO", on: "ENCENDIDO" } }; var PO_DEFAULT = { label: "Flip the breaker", aria: "Flip the breaker to power on the site", off: "OFF", on: "ON" }; function poStrings() { var l = (document.documentElement.lang || "en").toLowerCase().slice(0, 2); return PO_STRINGS[l] || PO_DEFAULT; }
   function buildPowerOn() {
     if (REDUCED || powerDone) return;
     // only run on the homepage hero
@@ -93,8 +93,7 @@
       '<svg class="po-bolt" viewBox="0 0 72 110" aria-hidden="true"><path d="M40 4 L14 62 L32 62 L28 106 L58 44 L38 44 Z"/></svg>' +
       '<button class="po-flip" type="button" aria-label="' + T.aria + '"><span class="breaker" aria-hidden="true"><span class="slot"><span class="lever">' + T.off + '</span></span></span></button>' +
       '<div class="po-label" aria-hidden="true">' + T.label + '</div>' +
-      '<a class="po-builtby" href="https://228neuraledge.dev" target="_blank" rel="noopener">Built by 228neuraledge.dev</a>' +
-      '<button class="po-skip" type="button">' + T.skip + '</button>';
+      '<a class="po-builtby" href="https://228neuraledge.dev" target="_blank" rel="noopener">Built by 228neuraledge.dev</a>';
     document.body.appendChild(po);
     // non-blocking: overlay is click-through except its own controls;
     // the visitor can tap call links behind it immediately. No scroll lock.
@@ -145,7 +144,6 @@
       playKinetic(document.querySelector(".hero") || document);
     }
     po.querySelector(".po-flip").addEventListener("click", ignite);
-    po.querySelector(".po-skip").addEventListener("click", dismiss);
     // auto-ignite after 2.5s so nobody waits
     setTimeout(function () { if (document.body.contains(po) && !po.classList.contains("lit")) ignite(); }, 2500);
     // escape hatch

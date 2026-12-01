@@ -363,6 +363,8 @@ details.faq-item[open] .faq-a { grid-template-rows: 1fr; }
 .foot-grid h4 { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 14px; }
 .foot-grid a.big { font-size: 24px; font-weight: 700; text-decoration: none; display: inline-block; margin-bottom: 6px; }
 .foot-grid a.big:hover { color: var(--volt); }
+.foot-grid a.big.mail { color: var(--volt); }
+.foot-grid a.big.mail:hover { color: var(--ink); }
 .foot-grid p, .foot-grid li { color: var(--ink-dim); font-size: 15px; list-style: none; }
 .foot-grid ul { display: grid; gap: 8px; }
 .foot-grid ul a { text-decoration: none; color: var(--ink-dim); }

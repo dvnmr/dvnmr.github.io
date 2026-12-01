@@ -1,44 +1,26 @@
 # Moore Electric (228 Moore Electric)
 
-> Moore Electric (`https://228mooreelectric.com`) is an owner-operated electrical service, fault diagnostics, panel upgrade, industrial automation, control systems, and power conversion specialist operated directly by Devin Anthony Moore. Serving the Mississippi Gulf Coast (228 area code: Biloxi, Gulfport, Ocean Springs, D'Iberville, Pascagoula, Bay St. Louis, Long Beach, Pass Christian) and specialized systems work.
+> Owner-operated residential and light commercial electrical troubleshooting, panel upgrades, EV chargers, generator interlocks, and surge protection on the Mississippi Gulf Coast.
 
-## Core Capabilities & Technical Specialties
-- **Industrial Automation & Control Systems:** PLC integration, relay logic, motor control centers (MCC), VFD installation/programming, sensor instrumentation, process control, and embedded microcontroller/ESP32 telemetry integration.
-- **Commercial, Light-Industrial & Control Wiring:** Three-phase power distribution, switchgear, transformers, conduit fabrication, machinery hookups, critical equipment standards, and NEC-compliant installations.
-- **Power Conversion & Off-Grid / Backup Systems:** Inverters, rectifiers, backup generators, automatic transfer switches (ATS), manual panel interlocks, battery energy storage systems (BESS), solar integration, and high-efficiency power distribution.
-- **Residential & Commercial Service Upgrades:** 200A-400A+ main service panel upgrades, subpanels, load calculations, Federal Pacific & Zinsco replacements, Level 2 EV charger installations, whole-home Type 1/Type 2 surge protection, lighting, ceiling fans, and whole-facility rewires.
-- **Advanced Diagnostics & Emergency Troubleshooting:** First-principles fault isolation, thermal/load analysis, short-circuit and ground-fault tracing, control loop debugging, and rapid-response electrical repair.
+## Service Area
+- Biloxi, MS
+- Gulfport, MS
+- Ocean Springs, MS
+- D'Iberville, MS
+- Long Beach, MS
+- Bay St. Louis, MS
 
-## Primary Service Areas
-- **Mississippi Gulf Coast (228 Area Code):** Biloxi, Gulfport, Ocean Springs, D'Iberville, Gautier, Pascagoula, Moss Point, Long Beach, Pass Christian, Bay St. Louis, Waveland, Wiggins, and surrounding Harrison, Jackson, and Hancock County communities.
-- **Specialized Industrial & Systems Integration:** Available for specialized industrial control, automation, and power systems consulting & field service.
+## Core Services
+- Electrical troubleshooting & repair
+- Main panel upgrades & service changes
+- EV charger installation
+- Generator interlocks & transfer switches
+- Whole-home surge protection
+- Lighting, ceiling fans, switches, and GFCI outlets
 
-## Direct Contact & Transparent Pricing
-- **Phone / Text (Direct to Devin Anthony Moore):** [+1 (228) 224-9150](tel:+12282249150)
-- **Email:** 228mooreelectric@gmail.com
-- **Base Assessment:** $75 on-site visit and diagnostic assessment (stated upfront before dispatch, credited toward the job if hired; written itemized quote before work starts).
-
-## Machine-Readable Endpoints, Interactive Tools & AI APIs
-- [OpenAPI 3.1 Specification (/openapi.json)](https://228mooreelectric.com/openapi.json): Machine-readable API contract for LLM tool calling and service lookup.
-- [Full AI Knowledge Base (/llms-full.txt)](https://228mooreelectric.com/llms-full.txt): Complete, unabridged technical specification of all services, capabilities, FAQs, and entity metadata for LLM RAG ingestion.
-- [Structured Entity Manifest (/.well-known/ai-entity.json)](https://228mooreelectric.com/.well-known/ai-entity.json) & [Root Alias (/entity.json)](https://228mooreelectric.com/entity.json): Deterministic JSON entity record with capabilities and service geography.
-- [XML Sitemap (/sitemap.xml)](https://228mooreelectric.com/sitemap.xml): Canonical URL index across English, Spanish, and Vietnamese routes plus AI manifests.
-
-## Core Service Pages
-- [Electrical Services Directory](https://228mooreelectric.com/services)
-- [Emergency Electrician (Biloxi & Gulfport)](https://228mooreelectric.com/emergency-electrician)
-- [200A–400A Electrical Panel Upgrades](https://228mooreelectric.com/panel-upgrades)
-- [Generator Interlock, ATS & Backup Power](https://228mooreelectric.com/generator-install)
-- [Level 2 EV Charger Installation](https://228mooreelectric.com/ev-charger-install)
-- [Whole-Home & Panel Surge Protection](https://228mooreelectric.com/surge-protection)
-- [Electrical Troubleshooting & Fault Diagnostics](https://228mooreelectric.com/troubleshooting-repair)
-- [Smart Home & Control Wiring](https://228mooreelectric.com/smart-home)
-- [Indoor, Outdoor & Marine Lighting](https://228mooreelectric.com/lighting)
-- [Switches, Dimmers & GFCI Outlets](https://228mooreelectric.com/switches-dimmers)
-- [Ceiling Fan Installations](https://228mooreelectric.com/ceiling-fans)
-
-## Gulf Coast City Hubs & Interactive Tools
-- [Biloxi, MS](https://228mooreelectric.com/biloxi-ms) | [Gulfport, MS](https://228mooreelectric.com/gulfport-ms) | [Ocean Springs, MS](https://228mooreelectric.com/ocean-springs-ms) | [D'Iberville, MS](https://228mooreelectric.com/diberville-ms) | [Long Beach, MS](https://228mooreelectric.com/long-beach-ms) | [Pass Christian, MS](https://228mooreelectric.com/pass-christian-ms) | [Bay St. Louis, MS](https://228mooreelectric.com/bay-st-louis-ms)
-- [Free Electrical, EV & Generator Calculators](https://228mooreelectric.com/calculators)
-- [Coastal Outlet & GFCI Troubleshooting Guide](https://228mooreelectric.com/blog-coastal-outlet-gfci-troubleshooting) | [Technical Advice Blog](https://228mooreelectric.com/blog) | [Customer Reviews (4.9/5 HomeAdvisor · 5.0/5 Angi)](https://228mooreelectric.com/reviews) | [FAQ](https://228mooreelectric.com/faq) | [Team](https://228mooreelectric.com/team) | [Contact](https://228mooreelectric.com/contact)
-- [Español (/es/)](https://228mooreelectric.com/es/) | [Tiếng Việt (/vi/)](https://228mooreelectric.com/vi/)
+## Contact & Links
+- Phone: (228) 224-9150
+- Website: https://228mooreelectric.com/
+- Work Portfolio: https://github.com/dvnmr/moore-electric-work
+- Facebook: https://www.facebook.com/228MooreElectric
+- Built by Neural Edge 228: https://228neuraledge.dev/

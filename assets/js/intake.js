@@ -143,3 +143,115 @@
       });
   });
 })();
+
+/* ===== dictation (added Dec 2, 2026) ===== */
+/* ---------- dictation (Web Speech API) — fleet pattern, copied from the
+   228neuraledge.dev "Let's talk" composer (live since Dec 2, 2026):
+   feature-detected — mic buttons are built by this script, so they never
+   render at all where speech recognition is unsupported; the browser's own
+   mic permission prompt (on tap only, never on page load) is the consent.
+   One recognition stream per page; tapping another field's mic retargets
+   it, tapping the active mic again stops. Finals insert at the cursor. */
+(function(){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR) return;
+  var fields = document.querySelectorAll("textarea[data-dictate], input[data-dictate]");
+  if(!fields.length) return;
+  var MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>';
+  var rec = new SR();
+  rec.continuous = true;
+  rec.interimResults = true;
+  rec.lang = document.documentElement.lang || navigator.language || "en-US";
+  var listening = false, wantListen = false, activeField = null, restartGuard = 0;
+  var entries = [];
+  function paint(){
+    for(var i=0;i<entries.length;i++){
+      var on = listening && entries[i].field === activeField;
+      entries[i].btn.classList.toggle("dict-listening", on);
+      entries[i].btn.setAttribute("aria-pressed", on ? "true" : "false");
+      entries[i].live.classList.toggle("on", on);
+      if(!on) entries[i].live.textContent = "";
+    }
+  }
+  function insertAtCursor(field, text){
+    var t = (text || "").replace(/\s+/g, " ").trim();
+    if(!t) return;
+    var start = (typeof field.selectionStart === "number") ? field.selectionStart : field.value.length;
+    var end = (typeof field.selectionEnd === "number") ? field.selectionEnd : field.value.length;
+    var before = field.value.slice(0, start), after = field.value.slice(end);
+    if(before && !/\s$/.test(before)) t = " " + t;
+    if(after && !/^\s/.test(after)) t = t + " ";
+    field.value = before + t + after;
+    var pos = before.length + t.length;
+    try{ field.setSelectionRange(pos, pos); }catch(e){}
+    field.dispatchEvent(new Event("input", {bubbles:true}));
+    field.dispatchEvent(new Event("change", {bubbles:true}));
+  }
+  rec.onresult = function(ev){
+    var interim = "";
+    for(var i=ev.resultIndex;i<ev.results.length;i++){
+      var r = ev.results[i];
+      if(r.isFinal){ if(activeField) insertAtCursor(activeField, r[0].transcript); }
+      else interim += r[0].transcript;
+    }
+    for(var i=0;i<entries.length;i++){
+      if(entries[i].field === activeField) entries[i].live.textContent = interim;
+    }
+    restartGuard = 0;
+  };
+  rec.onerror = function(ev){
+    if(ev.error === "not-allowed" || ev.error === "service-not-allowed"){
+      wantListen = false; listening = false;
+      for(var i=0;i<entries.length;i++){
+        entries[i].btn.disabled = true;
+        if(entries[i].field === activeField){
+          entries[i].live.textContent = "The mic is blocked in this browser — typing works just as well.";
+          entries[i].live.classList.add("on");
+        }
+      }
+      paint();
+    }
+  };
+  rec.onend = function(){
+    listening = false; paint();
+    if(wantListen && restartGuard < 3){
+      restartGuard++;
+      try{ rec.start(); listening = true; paint(); }catch(e){}
+    }
+  };
+  function stopDictation(){
+    wantListen = false;
+    if(listening){ try{ rec.stop(); }catch(e){} }
+    listening = false; paint();
+  }
+  for(var j=0;j<fields.length;j++){
+    (function(field){
+      var wrap = document.createElement("span");
+      wrap.className = "dict-wrap";
+      field.parentNode.insertBefore(wrap, field);
+      wrap.appendChild(field);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dict-mic";
+      btn.setAttribute("aria-label", "Dictate into this field");
+      btn.setAttribute("aria-pressed", "false");
+      btn.title = "Dictate";
+      btn.innerHTML = MIC;
+      wrap.appendChild(btn);
+      var live = document.createElement("div");
+      live.className = "dict-live";
+      live.setAttribute("aria-live", "polite");
+      wrap.parentNode.insertBefore(live, wrap.nextSibling);
+      entries.push({btn: btn, field: field, live: live});
+      btn.addEventListener("click", function(){
+        if(listening && activeField === field){ stopDictation(); return; }
+        activeField = field;
+        field.focus({preventScroll:true});
+        if(listening){ paint(); return; } /* stream retargets — no restart seam */
+        wantListen = true; restartGuard = 0;
+        try{ rec.start(); listening = true; }catch(e){}
+        paint();
+      });
+    })(fields[j]);
+  }
+})();

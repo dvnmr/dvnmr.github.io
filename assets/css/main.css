@@ -547,3 +547,113 @@ details.faq-item[open] .faq-a { grid-template-rows: 1fr; }
 .service-faq { margin: 48px 0; }
 .service-faq .faq-list { margin-top: 20px; }
 .plat.ag b { color: var(--volt); }
+
+/* ============================================================
+   TV + LAPTOP OPTIMIZATION — 2026-12-02 (feat/tv-laptop-optimization)
+   Presentation only: no copy, price, or color changes. The breaker
+   power-on overlay (.poweron / .breaker) and the light-switch entrance
+   are untouched. Everything below is additive and scoped to
+   >=1280px, so phone and tablet rendering is byte-for-byte the
+   cascade they had before this block existed.
+   - Laptop (1280–1599px): slightly narrower measure, calmer display
+     type, denser section rhythm so 13–15" screens stop feeling like
+     a stretched desktop page.
+   - TV (>=1600px): a real 10-foot treatment — wider 1600px measure
+     that uses the landscape width, larger body/display type, taller
+     nav, >=56px remote-friendly targets, 64px+ overscan-safe side
+     margins, visible 4px focus rings (no hover-dependent UI: every
+     hover reveal already has its content visible without hover),
+     custom cursor and scroll-hint hidden, ticker/animation cost
+     unchanged (zero new assets, zero new requests).
+   - Large TV (>=2200px, e.g. 2560×1440): one more type step and a
+     1760px measure so 1440p doesn't just add empty margins.
+   ============================================================ */
+
+/* ---------- laptop: 1280–1599px ---------- */
+@media (min-width: 1280px) and (max-width: 1599px) {
+  :root { --max: 1200px; }
+  .section-pad { padding: 112px 0; }
+  .hero h1 { font-size: clamp(64px, 9.5vw, 150px); }
+  .sec-head h2, .g-head h2 { font-size: clamp(44px, 6.5vw, 84px); }
+  .quote h2 { font-size: clamp(48px, 6.5vw, 88px); }
+  .statement .big { font-size: clamp(40px, 6.5vw, 92px); }
+  .subhero h1 { font-size: clamp(52px, 8.5vw, 110px); }
+  .card p { font-size: 15px; }
+  .rev blockquote { font-size: 17px; }
+}
+
+/* ---------- TV: >=1600px (1920×1080 and up) ---------- */
+@media (min-width: 1600px) {
+  :root { --max: 1600px; --nav-h: 84px; }
+  body { font-size: 19px; line-height: 1.65; }
+  /* overscan-safe: 64px minimum side margin on top of the measure */
+  .wrap, .nav-inner { width: min(var(--max), 100% - 128px); }
+  .lede { font-size: 21px; }
+  .eyebrow { font-size: 14px; }
+  .brand { font-size: 27px; }
+  .brand small { font-size: 11px; }
+  .nav-links { gap: 36px; }
+  .nav-links a { font-size: 14px; }
+  .btn { font-size: 16px; padding: 22px 38px; min-height: 56px; }
+  .btn-sm { padding: 16px 26px; font-size: 14px; min-height: 52px; }
+  /* hero: use the full landscape frame, content vertically centered */
+  .hero { align-items: center; padding-bottom: 64px; }
+  .hero h1 { font-size: clamp(120px, 10.5vw, 240px); }
+  .hero-sub { font-size: 24px; max-width: 52ch; }
+  .hero-micro { font-size: 14px; }
+  .moore-more { font-size: 40px; }
+  .stat b { font-size: 56px; }
+  .stat span { font-size: 13px; }
+  .scroll-hint { display: none; }
+  .section-pad { padding: 120px 0; }
+  .sec-head h2, .g-head h2 { font-size: 118px; }
+  .statement .big { font-size: 120px; }
+  .quote h2 { font-size: 118px; }
+  .subhero h1 { font-size: 150px; }
+  .bento { gap: 18px; }
+  .card { min-height: 360px; }
+  .card.tall { min-height: 640px; }
+  .card-body { padding: 30px; }
+  .card-tag { font-size: 13px; }
+  .card h3 { font-size: 46px; }
+  .card p { font-size: 17px; max-width: 40ch; }
+  .card .go { font-size: 14px; }
+  .rail { grid-auto-columns: 440px; }
+  .shot figcaption { font-size: 16px; }
+  .rev { padding: 32px; }
+  .rev blockquote { font-size: 18px; }
+  .faq-q { font-size: 21px; padding: 26px 4px; }
+  .faq-a-inner { font-size: 18px; }
+  .area-card { min-height: 420px; }
+  .area-card h3 { font-size: 72px; }
+  .area-card p { font-size: 18px; }
+  .field label { font-size: 13px; }
+  .field input, .field select, .field textarea { font-size: 18px; padding: 17px 18px; }
+  .footer .mega { font-size: 210px; }
+  .foot-grid a.big { font-size: 28px; }
+  .foot-grid p, .foot-grid li { font-size: 17px; }
+  .ticker span { font-size: 15px; }
+  .prose p { font-size: 19px; }
+  .price-num { font-size: 64px; }
+  /* remote/keyboard navigation: focus must be unmissable at 10 feet */
+  :focus-visible { outline-width: 4px; outline-offset: 4px; }
+  /* no pointer chrome on a TV browser */
+  .cursor-dot, .cursor-ring { display: none; }
+}
+@supports (padding: env(safe-area-inset-left)) {
+  @media (min-width: 1600px) {
+    .wrap, .nav-inner { padding-inline: max(0px, env(safe-area-inset-left)); }
+  }
+}
+
+/* ---------- large TV: >=2200px (2560×1440) ---------- */
+@media (min-width: 2200px) {
+  :root { --max: 1760px; }
+  body { font-size: 20px; }
+  .hero h1 { font-size: clamp(180px, 9.5vw, 250px); }
+  .sec-head h2, .g-head h2, .quote h2 { font-size: 132px; }
+  .statement .big { font-size: 136px; }
+  .subhero h1 { font-size: 168px; }
+  .card h3 { font-size: 52px; }
+  .card.tall { min-height: 700px; }
+}

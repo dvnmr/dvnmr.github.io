@@ -19,7 +19,7 @@
   --coral: #ff6b5e;
   --line: rgba(244, 241, 232, 0.1);
   --line-strong: rgba(244, 241, 232, 0.2);
-  --font-display: "Anton", "Arial Narrow", Impact, sans-serif;
+  --font-display: "Archivo Black", "Arial Black", Impact, sans-serif;
   --font-body: "Inter", -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --radius: 14px;
@@ -115,7 +115,8 @@ section { position: relative; }
 .nav.scrolled { background: rgba(6, 6, 7, 0.82); backdrop-filter: blur(14px); border-bottom-color: var(--line); }
 .nav-inner { width: min(var(--max), 100% - 40px); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-display); font-size: 22px; letter-spacing: 0.04em; }
-.brand .bolt { color: var(--volt); font-size: 26px; line-height: 1; }
+.brand .bolt { line-height: 0; flex: 0 0 auto; }
+.brand .bolt .mark { width: 32px; height: 32px; display: block; }
 .brand small { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.3em; color: var(--ink-faint); display: block; }
 .nav-links { display: none; gap: 28px; }
 .nav-links a { text-decoration: none; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim); transition: color 0.2s; }
@@ -132,7 +133,7 @@ section { position: relative; }
   .nav { height: auto; min-height: var(--nav-h); padding-block: 8px; }
   .nav-inner { flex-wrap: wrap; gap: 10px 16px; }
   .brand { font-size: 19px; line-height: 1.1; }
-  .brand .bolt { font-size: 22px; }
+  .brand .bolt .mark { width: 27px; height: 27px; }
   .nav-call { padding: 10px 16px; }
   .nav-inner .lang-switch { margin-left: auto; }
   .share-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px; }

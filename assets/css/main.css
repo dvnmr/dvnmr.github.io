@@ -547,3 +547,24 @@ details.faq-item[open] .faq-a { grid-template-rows: 1fr; }
 .service-faq { margin: 48px 0; }
 .service-faq .faq-list { margin-top: 20px; }
 .plat.ag b { color: var(--volt); }
+
+
+/* ---------- dev mark: owner avatar square (experiment, Dec 2 2026) ---------- */
+.devmark {
+  position: fixed; left: 14px; bottom: 14px; z-index: 940;
+  width: 88px; height: 88px; border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--line-strong); background: var(--bg-2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  transition: bottom 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
+}
+.devmark.bye { opacity: 0; }
+.devmark img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.devmark svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 25%; display: block; }
+@media (min-width: 760px) {
+  .devmark { left: 20px; bottom: 20px; width: 112px; height: 112px; border-radius: 16px; }
+}
+@media (max-width: 759px) {
+  /* the sticky call bar owns the bottom strip when it slides in */
+  .devmark.lift { bottom: 102px; }
+}

@@ -112,6 +112,17 @@ section { position: relative; }
 .ticker span i .ico { vertical-align: -0.1em; }
 .lang-flag { width: 18px; height: 14px; border-radius: 2px; flex: 0 0 auto; display: block; }
 .btn-sm { padding: 12px 20px; font-size: 12px; }
+/* Tightness (Dec 2, 2026): the big inline-sized CTAs (font-size:20px +
+   padding:20px 40px on a nowrap .btn) measure 415px wide — on a 390px phone
+   the red call button ran off the right edge (document scrollWidth 435).
+   On small screens those CTAs step down to a size that fits with air. */
+@media (max-width: 480px) {
+  .btn[style*="font-size:20px"] { font-size: 17px !important; padding: 16px 22px !important; }
+  /* Same pass: a long-label .btn ("Call (228) 224-9150 for your number") is
+     420px wide at the default size — nowrap pushed it off both edges of a
+     390px phone. Buttons may wrap and may never exceed the viewport. */
+  .btn { white-space: normal; max-width: calc(100vw - 40px); text-align: center; }
+}
 
 /* ---------- nav ---------- */
 .nav {

@@ -385,6 +385,12 @@ details.faq-item[open] .faq-a { grid-template-rows: 1fr; }
 .callbar .cb-est { border: 1px solid var(--line-strong); color: var(--ink); }
 @media (min-width: 760px) { .callbar { display: none; } }
 
+/* Keep the footer "Built by" credit clear of the fixed callbar on phones.
+   The bar is ~72px tall + 12px off the bottom; the footer's 130px bottom
+   padding already clears it — this adds margin so the credit never sits
+   under the bar even if the bar wraps to two lines at 320px. */
+@media (max-width: 759px) { .footer { padding-bottom: 168px; } }
+
 /* ---------- power-on overlay ---------- */
 .poweron { position: fixed; inset: 0; z-index: 9999; background: #020203; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 34px; pointer-events: none; }
 .poweron.done { display: none; }
